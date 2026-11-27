@@ -1,0 +1,37 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="capacity-flow" name="Capacity check">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="start" value="Start session request" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#444441;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="280" y="40" width="240" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="plm" value="Power limit manager" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="280" y="130" width="240" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="check" value="Enough capacity?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FAEEDA;strokeColor=#854F0B;fontColor=#633806;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="270" y="220" width="260" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="continue" value="Continue" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="100" y="390" width="180" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="reject" value="Reject request" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#FAECE7;strokeColor=#993C1D;fontColor=#712B13;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="520" y="390" width="180" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;strokeColor=#888780;strokeWidth=2;" edge="1" parent="1" source="start" target="plm">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;strokeColor=#888780;strokeWidth=2;" edge="1" parent="1" source="plm" target="check">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;strokeColor=#888780;strokeWidth=2;fontSize=12;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="check" target="continue">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;strokeColor=#888780;strokeWidth=2;fontSize=12;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="check" target="reject">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
