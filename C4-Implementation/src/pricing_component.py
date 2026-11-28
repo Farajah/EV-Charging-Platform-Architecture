@@ -1,12 +1,12 @@
-"""Define the common interface for charging price calculations."""
+"""Component role: the common interface for charging price calculations."""
 
 from abc import ABC, abstractmethod
+from decimal import Decimal
 
 
 class PricingComponent(ABC):
-    """Abstract component implemented by base prices and pricing decorators."""
+    """Interface implemented by the base price and by every pricing rule."""
 
     @abstractmethod
-    def calculate_price(self) -> float:
-        """Calculate and return the charging price."""
-        raise NotImplementedError
+    def calculate_price(self) -> Decimal:
+        """Calculate and return the session price."""

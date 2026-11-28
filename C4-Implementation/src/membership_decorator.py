@@ -1,17 +1,17 @@
-"""Apply a membership discount to a charging price."""
+"""ConcreteDecorator role: membership discount."""
+
+from decimal import Decimal
 
 from pricing_component import PricingComponent
 from pricing_decorator import PricingDecorator
 
 
 class MembershipDecorator(PricingDecorator):
-    """Apply a configured membership discount to a pricing component."""
+    """Take a percentage off for the driver's membership level."""
 
-    def __init__(self, component: PricingComponent, discount: float) -> None:
-        """Initialize the decorator with a component and discount amount."""
+    def __init__(self, component: PricingComponent, percent: Decimal) -> None:
         super().__init__(component)
-        self.discount = discount
+        self.percent = percent
 
-    def calculate_price(self) -> float:
-        """Return the wrapped price minus the discount."""
-        return super().calculate_price() - self.discount
+    def apply(self, price: Decimal) -> Decimal:
+        return price * (Decimal("100") - self.percent) / Decimal("100")

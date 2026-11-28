@@ -1,18 +1,20 @@
-"""Define the base decorator for charging price calculations."""
+"""Decorator role: the base class of all pricing rules."""
 
-from abc import abstractmethod
+from decimal import Decimal
 
 from pricing_component import PricingComponent
 
 
 class PricingDecorator(PricingComponent):
-    """Abstract pricing component that wraps another pricing component."""
+    """Wrap another pricing component and adjust its price."""
 
     def __init__(self, component: PricingComponent) -> None:
-        """Store the pricing component to be decorated."""
         self.component = component
 
-    @abstractmethod
-    def calculate_price(self) -> float:
-        """Delegate to the wrapped component for its price."""
-        return self.component.calculate_price()
+    def calculate_price(self) -> Decimal:
+        # A price never drops below zero, however many discounts apply.
+        return max(self.apply(self.component.calculate_price()), Decimal("0"))
+
+    def apply(self, price: Decimal) -> Decimal:
+        """Return the adjusted price. Each concrete rule overrides this."""
+        return price

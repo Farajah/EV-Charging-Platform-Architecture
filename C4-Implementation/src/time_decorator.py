@@ -1,17 +1,17 @@
-"""Add a time-based surcharge to a charging price."""
+"""ConcreteDecorator role: time-of-day rate."""
+
+from decimal import Decimal
 
 from pricing_component import PricingComponent
 from pricing_decorator import PricingDecorator
 
 
 class TimeDecorator(PricingDecorator):
-    """Apply a configured time-based surcharge to a pricing component."""
+    """Add the surcharge that applies at the session's start time."""
 
-    def __init__(self, component: PricingComponent, surcharge: float) -> None:
-        """Initialize the decorator with a component and surcharge amount."""
+    def __init__(self, component: PricingComponent, surcharge: Decimal) -> None:
         super().__init__(component)
         self.surcharge = surcharge
 
-    def calculate_price(self) -> float:
-        """Return the wrapped price plus the surcharge."""
-        return super().calculate_price() + self.surcharge
+    def apply(self, price: Decimal) -> Decimal:
+        return price + self.surcharge

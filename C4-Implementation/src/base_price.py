@@ -1,15 +1,15 @@
-"""Provide the base price for a charging session."""
+"""ConcreteComponent role: the base tariff of a site."""
+
+from decimal import Decimal
 
 from pricing_component import PricingComponent
 
 
 class BasePrice(PricingComponent):
-    """A pricing component that returns the base tariff."""
+    """Return the base tariff configured for the charging site."""
 
-    def __init__(self, base_tariff: float) -> None:
-        """Initialize the component with a base tariff."""
+    def __init__(self, base_tariff: Decimal) -> None:
         self.base_tariff = base_tariff
 
-    def calculate_price(self) -> float:
-        """Return the base tariff."""
+    def calculate_price(self) -> Decimal:
         return self.base_tariff

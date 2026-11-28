@@ -1,0 +1,8 @@
+{
+  "site_tariffs": {"SITE-A": 20.00, "SITE-B": 24.00},
+  "peak": {"from_hour": 17, "to_hour": 21, "surcharge": 5.00},
+  "membership_percent": {"Standard": 0, "Silver": 5, "Gold": 10},
+  "promotions": [
+    {"name": "Winter Saver", "amount": 2.00, "from": "2026-12-01", "to": "2026-12-31"}
+  ]
+}

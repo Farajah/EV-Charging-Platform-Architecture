@@ -1,17 +1,18 @@
-"""Apply a promotional discount to a charging price."""
+"""ConcreteDecorator role: temporary promotion defined entirely by data."""
+
+from decimal import Decimal
 
 from pricing_component import PricingComponent
 from pricing_decorator import PricingDecorator
 
 
 class PromotionDecorator(PricingDecorator):
-    """Apply a configured promotional discount to a pricing component."""
+    """Take a fixed amount off. Marketing supplies the name and amount as data."""
 
-    def __init__(self, component: PricingComponent, promotion: float) -> None:
-        """Initialize the decorator with a component and promotion amount."""
+    def __init__(self, component: PricingComponent, name: str, amount: Decimal) -> None:
         super().__init__(component)
-        self.promotion = promotion
+        self.name = name
+        self.amount = amount
 
-    def calculate_price(self) -> float:
-        """Return the wrapped price minus the promotion amount."""
-        return super().calculate_price() - self.promotion
+    def apply(self, price: Decimal) -> Decimal:
+        return price - self.amount
